@@ -58,13 +58,21 @@ export default function App() {
               <p className="text-xs text-sky-100 sm:text-sm">
                 Pengumuman Hasil Asesmen Sumatif Akhir Semester (ASAS) Matematika 2026
               </p>
+              <p className="text-xs font-medium text-emerald-100 tabular-nums">
+                Tahun Ajaran 2026-2027
+              </p>
             </div>
-          </div>
-          <div className="text-xs font-medium text-emerald-100 sm:text-right tabular-nums">
-            <div>Tahun Ajaran 2026-2027</div>
           </div>
         </div>
       </header>
+
+      {/* Proportional Developer Credit Bar directly below the blue header */}
+      <div className="border-b border-sky-200/70 bg-white/85 no-print">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 text-xs text-slate-600 sm:px-6 lg:px-8">
+          <span>Portal Pengumuman Kelas 9</span>
+          <span className="font-semibold text-sky-900">App Developer: Wahyudi Hartono</span>
+        </div>
+      </div>
 
       {/* Main Content Container */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">

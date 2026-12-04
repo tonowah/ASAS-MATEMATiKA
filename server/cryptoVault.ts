@@ -33,9 +33,32 @@ export interface EncryptedVaultFile {
   records: Record<string, EncryptedVaultEntry[]>;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const VAULT_FILE = path.join(DATA_DIR, 'asas2026-vault.enc.json');
-const KEY_FILE = path.join(DATA_DIR, '.vault.key');
+function resolveWritableDataDir(): string | null {
+  const candidates = process.env.VERCEL
+    ? ['/tmp/asas2026-data']
+    : [path.resolve(process.cwd(), 'data'), '/tmp/asas2026-data'];
+
+  for (const dir of candidates) {
+    try {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+      }
+      fs.accessSync(dir, fs.constants.W_OK);
+      return dir;
+    } catch {
+      // Try next writable directory
+    }
+  }
+  return null;
+}
+
+const ACTIVE_DATA_DIR = resolveWritableDataDir();
+const VAULT_FILE = ACTIVE_DATA_DIR
+  ? path.join(ACTIVE_DATA_DIR, 'asas2026-vault.enc.json')
+  : path.resolve(process.cwd(), 'data', 'asas2026-vault.enc.json');
+const KEY_FILE = ACTIVE_DATA_DIR
+  ? path.join(ACTIVE_DATA_DIR, '.vault.key')
+  : path.resolve(process.cwd(), 'data', '.vault.key');
 
 const DEFAULT_SETTINGS: VaultSettings = {
   schoolName: 'SMP Negeri 4 Jember',
@@ -68,9 +91,17 @@ export function validateNilai(raw: string | number): number {
   return Math.round(num * 100) / 100;
 }
 
-function ensureDataDir(): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+let cachedRandomSecret: Buffer | null = null;
+
+function ensureDataDir(): boolean {
+  if (!ACTIVE_DATA_DIR) return false;
+  try {
+    if (!fs.existsSync(ACTIVE_DATA_DIR)) {
+      fs.mkdirSync(ACTIVE_DATA_DIR, { recursive: true, mode: 0o700 });
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -80,17 +111,30 @@ function getMasterSecretMaterial(): Buffer {
     return Buffer.from(envSecret, 'utf8');
   }
 
-  ensureDataDir();
-  if (fs.existsSync(KEY_FILE)) {
-    const hex = fs.readFileSync(KEY_FILE, 'utf8').trim();
-    if (/^[0-9a-f]{64}$/i.test(hex)) {
-      return Buffer.from(hex, 'hex');
+  if (cachedRandomSecret) {
+    return cachedRandomSecret;
+  }
+
+  if (ensureDataDir()) {
+    try {
+      if (fs.existsSync(KEY_FILE)) {
+        const hex = fs.readFileSync(KEY_FILE, 'utf8').trim();
+        if (/^[0-9a-f]{64}$/i.test(hex)) {
+          cachedRandomSecret = Buffer.from(hex, 'hex');
+          return cachedRandomSecret;
+        }
+      }
+      const generated = crypto.randomBytes(32);
+      fs.writeFileSync(KEY_FILE, generated.toString('hex'), { mode: 0o600 });
+      cachedRandomSecret = generated;
+      return generated;
+    } catch {
+      // Fall back to in-memory ephemeral key on read-only filesystems
     }
   }
 
-  const generated = crypto.randomBytes(32);
-  fs.writeFileSync(KEY_FILE, generated.toString('hex'), { mode: 0o600 });
-  return generated;
+  cachedRandomSecret = crypto.randomBytes(32);
+  return cachedRandomSecret;
 }
 
 function deriveVaultKeys(): { vaultKey: Buffer; hmacKey: Buffer } {
@@ -143,10 +187,14 @@ export function decryptStudentRecord(entry: EncryptedVaultEntry, vaultKey: Buffe
 }
 
 function writeVaultAtomically(vault: EncryptedVaultFile): void {
-  ensureDataDir();
-  const tmpFile = `${VAULT_FILE}.tmp.${process.pid}`;
-  fs.writeFileSync(tmpFile, JSON.stringify(vault, null, 2), { mode: 0o600 });
-  fs.renameSync(tmpFile, VAULT_FILE);
+  if (!ensureDataDir()) return;
+  try {
+    const tmpFile = `${VAULT_FILE}.tmp.${process.pid}`;
+    fs.writeFileSync(tmpFile, JSON.stringify(vault, null, 2), { mode: 0o600 });
+    fs.renameSync(tmpFile, VAULT_FILE);
+  } catch {
+    // Keep encrypted vault in memory when disk is read-only
+  }
 }
 
 function buildSeedVault(vaultKey: Buffer, hmacKey: Buffer): EncryptedVaultFile {

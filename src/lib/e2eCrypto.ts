@@ -23,6 +23,8 @@ export interface StudentGradeResult {
   subjectName: string;
   updatedAt: string;
   vaultIntegrityDigest: string;
+  rank: number;
+  totalStudents: number;
 }
 
 export interface DecryptedLookupResponse {

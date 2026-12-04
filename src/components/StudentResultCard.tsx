@@ -181,7 +181,7 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
         </div>
 
         {/* Clean Hairline Details Grid (Tanpa Kelas dan Tanpa Absen) */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-5 border-t border-slate-200 pt-6 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-5 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="text-xs font-medium text-slate-500">Nama Lengkap Siswa</div>
             <div className="mt-1 text-base font-semibold text-slate-900">{result.nama}</div>
@@ -199,6 +199,16 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
                 <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />
               )}
               <span>{statusText}</span>
+            </div>
+          </div>
+          <div>
+            <div className="text-xs font-medium text-slate-500">Peringkat Siswa</div>
+            <div className="mt-1 inline-flex items-center gap-1.5 text-base font-semibold text-sky-900 tabular-nums">
+              <Award className="h-4 w-4 shrink-0 text-sky-700" aria-hidden="true" />
+              <span>
+                #{result.rank}{' '}
+                <span className="text-sm font-normal text-slate-500">dari {result.totalStudents} siswa</span>
+              </span>
             </div>
           </div>
           <div>
