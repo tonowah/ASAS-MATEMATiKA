@@ -1,0 +1,6 @@
+{
+  "name": "Portal Pengumuman Nilai ASAS 2026 Kelas 9",
+  "description": "Aplikasi pengumuman nilai ASAS 2026 Kelas 9 berbasis enkripsi AES-256-GCM untuk memantau ketuntasan KKM 78 secara privat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
