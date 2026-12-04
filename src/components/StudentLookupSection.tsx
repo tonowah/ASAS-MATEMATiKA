@@ -101,9 +101,9 @@ export function StudentLookupSection({ config }: StudentLookupSectionProps) {
     <>
       <CelebrationCanvas triggerKey={celebrationKey} />
 
-      <div className="space-y-10">
+      <div className="space-y-10 print:space-y-0">
         {/* Hero Split Grid (Without desk/book illustration) */}
-        <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+        <section className="no-print grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Left Column: Student Dropdown Lookup Card */}
           <div className="flex flex-col justify-between rounded-xl border border-sky-200/80 bg-white p-6 shadow-sm sm:p-8 lg:col-span-8">
             <div className="space-y-6">
@@ -263,7 +263,7 @@ export function StudentLookupSection({ config }: StudentLookupSectionProps) {
 
         {/* Decrypted Result Stage */}
         {lookupData && lookupData.results.length > 0 && (
-          <div className="space-y-6">
+          <div className="space-y-6 print:space-y-4">
             {lookupData.results.map((item) => (
               <StudentResultCard
                 key={`${item.kelas}-${item.absen}-${item.nama}`}

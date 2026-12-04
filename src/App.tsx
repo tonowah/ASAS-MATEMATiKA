@@ -35,7 +35,7 @@ export default function App() {
   }, [loadConfig]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50/70 via-slate-50 to-emerald-50/40 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50/70 via-slate-50 to-emerald-50/40 text-slate-900 print:min-h-0 print:bg-white">
       {/* Official School Letterhead (Kop SMP Negeri 4 Jember) */}
       <header className="border-b border-sky-900/20 bg-gradient-to-r from-sky-900 via-sky-800 to-teal-800 text-white no-print">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
@@ -75,7 +75,7 @@ export default function App() {
       </div>
 
       {/* Main Content Container */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 print:max-w-none print:p-0">
         <StudentLookupSection config={config} />
       </main>
 

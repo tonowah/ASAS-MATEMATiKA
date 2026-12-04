@@ -46,7 +46,7 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
       className="print-card overflow-hidden rounded-xl border border-sky-200/80 bg-white shadow-sm"
     >
       {/* Official Print Kop */}
-      <div className="border-b border-sky-100 bg-gradient-to-r from-sky-900 via-sky-800 to-teal-800 px-6 py-3.5 text-white sm:px-8">
+      <div className="border-b border-sky-100 bg-gradient-to-r from-sky-900 via-sky-800 to-teal-800 px-6 py-3.5 text-white sm:px-8 print:px-6 print:py-3">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
             {!logoFailed && (
@@ -70,11 +70,11 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
 
       {/* Top Banner Area (Kolom Hasil) */}
       <div
-        className={`border-b px-6 py-6 sm:px-8 ${
+        className={`border-b px-6 py-6 sm:px-8 print:px-6 print:py-5 ${
           isPassed ? 'border-emerald-200/70 bg-emerald-50/45' : 'border-amber-200/80 bg-amber-50/45'
         }`}
       >
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between print:flex-row print:items-center print:justify-between print:gap-5">
           <div className="flex items-start gap-5">
             {/* School Logo inside Result Column */}
             <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-sky-200/80 bg-white p-1.5 shadow-sm">
@@ -129,7 +129,7 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
           </div>
 
           {/* Score Focal Block */}
-          <div className="shrink-0 border-t border-slate-200/80 pt-4 md:border-t-0 md:border-l md:pl-8 md:pt-0">
+          <div className="shrink-0 border-t border-slate-200/80 pt-4 md:border-t-0 md:border-l md:pl-8 md:pt-0 print:border-t-0 print:border-l print:pl-6 print:pt-0">
             <div className="text-xs font-medium text-slate-500">Nilai Akhir ASAS Matematika</div>
             <div className="mt-1 flex items-baseline gap-2">
               <span
@@ -151,7 +151,7 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
       </div>
 
       {/* Progress & Metadata Section */}
-      <div className="space-y-8 px-6 py-6 sm:px-8 sm:py-8">
+      <div className="space-y-8 px-6 py-6 sm:px-8 sm:py-8 print:space-y-5 print:px-6 print:py-5">
         {/* KKM 78 Comparative Progress Gauge */}
         <div>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -181,15 +181,15 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
         </div>
 
         {/* Clean Hairline Details Grid (Tanpa Kelas dan Tanpa Absen) */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-5 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-5 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 print:gap-x-4 print:pt-4">
           <div>
             <div className="text-xs font-medium text-slate-500">Nama Lengkap Siswa</div>
-            <div className="mt-1 text-base font-semibold text-slate-900">{result.nama}</div>
+            <div className="mt-1 text-base font-semibold text-slate-900 print:text-sm">{result.nama}</div>
           </div>
           <div>
             <div className="text-xs font-medium text-slate-500">Status</div>
             <div
-              className={`mt-1 inline-flex items-center gap-1.5 text-base font-semibold ${
+              className={`mt-1 inline-flex items-center gap-1.5 text-base font-semibold print:text-sm ${
                 isPassed ? 'text-emerald-700' : 'text-amber-700'
               }`}
             >
@@ -203,22 +203,22 @@ export function StudentResultCard({ result, keyFingerprint, algorithm, onClear }
           </div>
           <div>
             <div className="text-xs font-medium text-slate-500">Peringkat Siswa</div>
-            <div className="mt-1 inline-flex items-center gap-1.5 text-base font-semibold text-sky-900 tabular-nums">
+            <div className="mt-1 inline-flex items-center gap-1.5 text-base font-semibold text-sky-900 tabular-nums print:text-sm">
               <Award className="h-4 w-4 shrink-0 text-sky-700" aria-hidden="true" />
               <span>
                 #{result.rank}{' '}
-                <span className="text-sm font-normal text-slate-500">dari {result.totalStudents} siswa</span>
+                <span className="text-sm font-normal text-slate-500 print:text-xs">dari {result.totalStudents} siswa</span>
               </span>
             </div>
           </div>
           <div>
             <div className="text-xs font-medium text-slate-500">Tanggal Pembaruan</div>
-            <div className="mt-1 text-base font-semibold text-slate-900">{formattedDate}</div>
+            <div className="mt-1 text-base font-semibold text-slate-900 print:text-sm">{formattedDate}</div>
           </div>
         </div>
 
         {/* Teacher Feedback Note & Guidance */}
-        <div className="grid grid-cols-1 gap-6 border-t border-slate-200 pt-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 border-t border-slate-200 pt-6 lg:grid-cols-2 print:grid-cols-2 print:gap-5 print:pt-4">
           <div>
             <div className="text-xs font-medium text-slate-500">Catatan Evaluasi Guru</div>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
