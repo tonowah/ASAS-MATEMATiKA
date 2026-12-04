@@ -85,8 +85,8 @@ export default function App() {
           <div>
             {config.schoolName} · {config.assessmentTitle} · Kelas 9
           </div>
-          <div className="tabular-nums">
-            KKM Resmi: {config.kkm} · Enkripsi Privat: {config.encryptionAlgorithm}
+          <div className="font-medium text-sky-900">
+            App Developer: Wahyudi Hartono
           </div>
         </div>
       </footer>
