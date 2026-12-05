@@ -69,8 +69,8 @@ const DEFAULT_SETTINGS: VaultSettings = {
 
 export function normalizeKelas(raw: string): string {
   const cleaned = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (!/^9[A-H]$/.test(cleaned)) {
-    throw new Error('Pilih kelas yang tersedia antara 9A sampai 9H.');
+  if (!/^(8A|9[A-H])$/.test(cleaned)) {
+    throw new Error('Pilih kelas yang tersedia antara 8A atau 9A sampai 9H.');
   }
   return cleaned;
 }
@@ -218,7 +218,7 @@ function buildSeedVault(vaultKey: Buffer, hmacKey: Buffer): EncryptedVaultFile {
   }
 
   return {
-    version: 4,
+    version: 5,
     settings: { ...DEFAULT_SETTINGS },
     teacherAuthHash: null,
     records,
@@ -238,7 +238,7 @@ export function loadVault(): { vault: EncryptedVaultFile; vaultKey: Buffer; hmac
   if (fs.existsSync(VAULT_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(VAULT_FILE, 'utf8')) as EncryptedVaultFile;
-      if (parsed.version !== 4) {
+      if (parsed.version !== 5) {
         const upgraded = buildSeedVault(vaultKey, hmacKey);
         writeVaultAtomically(upgraded);
         cachedVault = upgraded;
@@ -316,7 +316,7 @@ export function getPublicVaultSummary(): {
   totalEncryptedRecords: number;
 } {
   const { students, settings } = listAllDecryptedStudents();
-  const classSet = new Set<string>(students.map((s) => s.kelas));
+  const classSet = new Set<string>(['8A', ...students.map((s) => s.kelas)]);
   const availableClasses = Array.from(classSet).sort((a, b) => a.localeCompare(b, 'id'));
   return {
     settings,

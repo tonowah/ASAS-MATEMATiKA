@@ -8,7 +8,7 @@ interface StudentLookupSectionProps {
   config: PublicConfig;
 }
 
-const CLASS_OPTIONS = ['9A', '9B', '9C', '9D', '9E', '9F', '9G', '9H'] as const;
+const CLASS_OPTIONS = ['8A', '9A', '9B', '9C', '9D', '9E', '9F', '9G', '9H'] as const;
 const ABSEN_OPTIONS = Array.from({ length: 33 }, (_, i) => i + 1);
 
 export function StudentLookupSection({ config }: StudentLookupSectionProps) {
@@ -25,7 +25,7 @@ export function StudentLookupSection({ config }: StudentLookupSectionProps) {
     const normalizedKelas = selectedKelas.trim().toUpperCase();
     const parsedAbsen = Number.parseInt(selectedAbsen.trim(), 10);
 
-    if (!/^9[A-H]$/.test(normalizedKelas)) {
+    if (!/^(8A|9[A-H])$/.test(normalizedKelas)) {
       return;
     }
     if (!Number.isInteger(parsedAbsen) || parsedAbsen < 1 || parsedAbsen > 33) {
@@ -76,7 +76,7 @@ export function StudentLookupSection({ config }: StudentLookupSectionProps) {
   const handleManualSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!kelas) {
-      setError('Silakan pilih kelas terlebih dahulu (9A – 9H).');
+      setError('Silakan pilih kelas terlebih dahulu (8A, 9A – 9H).');
       return;
     }
     if (!absen) {

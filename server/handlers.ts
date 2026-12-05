@@ -101,7 +101,9 @@ export function processGradeLookup(
 
     const { matches, settings } = match;
     const { students } = listAllDecryptedStudents();
-    const sortedScores = [...students].map((s) => s.nilai).sort((a, b) => b - a);
+    const gradePrefix = matches[0]?.record.kelas.charAt(0) ?? '';
+    const sameGradeStudents = students.filter((s) => s.kelas.charAt(0) === gradePrefix);
+    const sortedScores = sameGradeStudents.map((s) => s.nilai).sort((a, b) => b - a);
     const rankByScore = new Map<number, number>();
     sortedScores.forEach((score, idx) => {
       if (!rankByScore.has(score)) {
@@ -128,7 +130,7 @@ export function processGradeLookup(
         updatedAt: record.updatedAt,
         vaultIntegrityDigest: entry.blindIndex.slice(0, 16).toUpperCase(),
         rank: rankByScore.get(record.nilai) ?? 1,
-        totalStudents: students.length,
+        totalStudents: sameGradeStudents.length,
       };
     });
 

@@ -7,8 +7,8 @@ const FALLBACK_CONFIG: PublicConfig = {
   assessmentTitle: 'Asesmen Sumatif Akhir Semester (ASAS) Matematika 2026',
   subjectName: 'Matematika',
   kkm: 78,
-  availableClasses: ['9A', '9B', '9C', '9D', '9E', '9F', '9G', '9H'],
-  totalEncryptedRecords: 250,
+  availableClasses: ['8A', '9A', '9B', '9C', '9D', '9E', '9F', '9G', '9H'],
+  totalEncryptedRecords: 282,
   encryptionAlgorithm: 'AES-256-GCM + ECDH P-256',
 };
 
